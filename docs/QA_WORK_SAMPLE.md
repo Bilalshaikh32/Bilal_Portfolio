@@ -4,6 +4,18 @@
 
 This sample covers two project demos: a public React storefront and a local AI-assisted inquiry review workflow. Browser observations below come from an AI-assisted QA review. The workflow examples use fictional inputs. Neither demo handles real orders, payments, or customer outreach.
 
+## Three runnable QA labs
+
+Each lab is a separate, self-contained synthetic project. The READMEs explain what was run and what the test does not establish.
+
+| Sample | Verified evidence |
+| --- | --- |
+| [Relay Inbox: browser QA](https://github.com/Bilalshaikh32/Bilal_Portfolio/tree/6fe97218bff251477e8b2d08b4e38d62571fc89e/browser-qa-lab) | Local Playwright checks passed at 1440×900 and 390×844 in Chromium: combined filters, dialog keyboard navigation, simulated load-error recovery and ticket status changes. [QA report](https://github.com/Bilalshaikh32/Bilal_Portfolio/blob/6fe97218bff251477e8b2d08b4e38d62571fc89e/browser-qa-lab/QA.md) documents a reproduced filter-label issue and retest. |
+| [AI Response QA Lab](https://github.com/Bilalshaikh32/Bilal_Portfolio/tree/8927b96413f40be1093d3deab429d28282905e28/ai-response-qa-lab) | 9 automated tests passed. The intentionally failing canned reply omitted escalation and made an unsupported replacement promise. This is deterministic rubric checking, not live model evaluation. |
+| [Inquiry API and SQLite lab](https://github.com/Bilalshaikh32/Bilal_Portfolio/tree/qa/local-inquiry-evidence-lab/qa-lab) | 6 Python tests and 15 Newman assertions passed; SQL verified one unchanged row and no invalid rows. |
+
+The lab code is available on public review branches, not deployed services. The implementation and verification are AI-assisted portfolio work.
+
 ## Test results at a glance
 
 | Case | Test | Expected | Observed |
