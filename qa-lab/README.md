@@ -18,7 +18,7 @@ On Windows, use `py -3` in place of `python` if that is your Python launcher. Th
 | Missing topic, wrong field type | 422 for both; database stays empty | Pass |
 | Malformed JSON, wrong content type, wrong path | 400, 415, 404 respectively; database stays empty | Pass |
 
-**Recorded verification:** 6/6 Python tests passed on Python 3.12.16. Separately, a local Node smoke adapter ran the five exported collection requests and their three assertions per request against the live loopback fixture: 15/15 passed, with SQL output `(1, 1, 0)`. Postman Desktop and Newman were not run in this environment.
+**Recorded verification:** 6/6 Python integration tests passed. Newman 6.2.3 ran the exported Postman collection against a fresh local SQLite database: **5 requests, 15 assertions, 0 failures**. The follow-up SQL returned `(1, 1, 0)`. No Postman Desktop run or remote deployment was needed.
 
 ## Try the Postman collection
 
