@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Synthetic support inbox for browser QA practice"><title>Relay Inbox | Browser QA Lab</title><link rel="stylesheet" href="styles.css"><script type="module" src="app.js"></script></head>
+<body>
+<a class="skip" href="#inbox">Skip to inbox</a>
+<header class="masthead"><div class="frame masthead-inner"><span class="brand"><span class="mark" aria-hidden="true">R</span> Relay <span>Inbox</span></span><span class="flag">QA SANDBOX</span></div></header>
+<main id="inbox" class="frame" tabindex="-1">
+<section class="hero" aria-labelledby="title">
+<div><p class="eyebrow">OPERATIONS / WORK QUEUE</p><h1 id="title">Support inbox</h1><p>Search, triage and resolve sample tickets. All records are fictional.</p></div>
+<div class="summary" aria-label="Queue summary"><span><strong id="open-count"></strong> Open</span><span><strong id="done-count"></strong> Resolved</span></div>
+</section>
+<section class="work" aria-labelledby="list-heading">
+<div class="work-head"><h2 id="list-heading">Ticket queue</h2><button class="quiet" type="button" id="simulate">Simulate load error</button></div>
+<form class="filters" role="search" aria-label="Filter tickets">
+<label>Search tickets<input type="search" id="search" placeholder="Subject, category or ticket ID"></label>
+<div><label for="status">Status</label><select id="status"><option value="all">All statuses</option><option value="open">Open</option><option value="resolved">Resolved</option></select></div>
+<div><label for="priority">Priority</label><select id="priority"><option value="all">All priorities</option><option value="urgent">Urgent</option><option value="normal">Normal</option><option value="low">Low</option></select></div>
+<button class="quiet reset" type="button" id="reset">Clear filters</button>
+</form>
+<p role="status" id="results" class="results"></p>
+<div id="queue"></div>
+</section>
+<p class="footer">Browser QA Lab / Local fixture data only / Changes reset on reload</p>
+</main>
+<dialog id="detail" aria-labelledby="detail-title">
+<div class="dialog-head"><p class="eyebrow" id="detail-id"></p><form method="dialog"><button class="quiet" autofocus>Close</button></form></div>
+<h2 id="detail-title"></h2><p id="detail-meta" class="detail-meta"></p><p id="detail-body"></p>
+<button class="primary" type="button" id="toggle"></button>
+</dialog>
+</body>
+</html>
