@@ -1,0 +1,234 @@
+{
+  "info": {
+    "name": "QA Lab · Synthetic inquiries",
+    "description": "Run in order against a fresh local fixture database. No external services.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8765"
+    },
+    {
+      "key": "inquiryId",
+      "value": "qa-postman"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Create inquiry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{inquiryId}}\",\n  \"topic\": \"Synthetic website inquiry\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/inquiries",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inquiries"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^application\\/json\\b/i));",
+              "pm.test(\"Exact response body\", () => pm.expect(pm.response.json()).to.deep.equal({\"id\":pm.variables.get(\"inquiryId\"),\"result\":\"created\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Replay same request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{inquiryId}}\",\n  \"topic\": \"Synthetic website inquiry\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/inquiries",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inquiries"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^application\\/json\\b/i));",
+              "pm.test(\"Exact response body\", () => pm.expect(pm.response.json()).to.deep.equal({\"id\":pm.variables.get(\"inquiryId\"),\"result\":\"replayed\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Reject changed topic",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{inquiryId}}\",\n  \"topic\": \"Changed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/inquiries",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inquiries"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^application\\/json\\b/i));",
+              "pm.test(\"Exact response body\", () => pm.expect(pm.response.json()).to.deep.equal({\"error\":\"id_conflict\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Reject missing topic",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{inquiryId}}-invalid\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/inquiries",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inquiries"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^application\\/json\\b/i));",
+              "pm.test(\"Exact response body\", () => pm.expect(pm.response.json()).to.deep.equal({\"error\":\"invalid_inquiry\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Reject malformed JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/inquiries",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "inquiries"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^application\\/json\\b/i));",
+              "pm.test(\"Exact response body\", () => pm.expect(pm.response.json()).to.deep.equal({\"error\":\"invalid_body\"}));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
