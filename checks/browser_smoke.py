@@ -1,0 +1,105 @@
+"""Run portfolio interaction checks against a local static server.
+
+Usage: python checks/browser_smoke.py
+Optional: PORTFOLIO_CHROMIUM=/path/to/chromium for system Chromium.
+"""
+import os
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *_args):
+        pass
+
+
+def run(browser, origin):
+    failures = []
+    for width in (1280, 390):
+        context = browser.new_context(viewport={"width": width, "height": 900}, reduced_motion="reduce")
+        context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin + "/") else route.abort())
+        page = context.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(origin + "/")
+
+        def filters():
+            control = page.get_by_role("button", name="Automation", exact=True)
+            control.focus()
+            page.keyboard.press("Enter")
+            expect(control).to_have_attribute("aria-pressed", "true")
+            expect(page.locator("#project-grid > article")).to_have_count(1)
+            expect(page.locator("#projects-count")).to_have_text("01 PROJECT")
+            expect(control).to_be_focused(timeout=700)
+            all_projects = page.get_by_role("button", name="All", exact=True)
+            all_projects.focus()
+            page.keyboard.press("Space")
+            expect(all_projects).to_be_focused(timeout=700)
+            expect(page.locator("#project-grid > article")).to_have_count(5)
+
+        def dialog():
+            trigger = page.get_by_role("button", name="View LeadFlow AI details")
+            trigger.focus()
+            page.keyboard.press("Enter")
+            expect(page.get_by_role("dialog")).to_be_visible()
+            page.keyboard.press("Escape")
+            expect(page.get_by_role("dialog")).to_be_hidden()
+            expect(trigger).to_be_focused()
+
+        def contact():
+            submit = page.get_by_role("button", name="Create email draft")
+            submit.click()
+            expect(page.locator("#contact-name")).to_be_focused()
+            expect(page.locator("#error-email")).not_to_be_empty()
+            for key, value in {
+                "name": "QA Tester", "email": "qa@example.com",
+                "subject": "QA test draft", "message": "This is a synthetic portfolio smoke check.",
+            }.items():
+                page.locator(f"#contact-{key}").fill(value)
+            submit.click()
+            expect(page.get_by_role("status").filter(has_text="Nothing has been sent")).to_be_visible()
+            assert (page.get_by_role("link", name="Open email app").get_attribute("href") or "").startswith("mailto:")
+
+        def mobile_nav():
+            menu = page.locator("#mobile-menu-toggle")
+            menu.focus()
+            page.keyboard.press("Enter")
+            expect(menu).to_have_attribute("aria-expanded", "true")
+            page.keyboard.press("Escape")
+            expect(menu).to_have_attribute("aria-expanded", "false")
+            expect(menu).to_be_focused()
+
+        scenarios = [filters, dialog, contact] + ([mobile_nav] if width == 390 else [])
+        for scenario in scenarios:
+            try:
+                page.reload()
+                scenario()
+                print(f"PASS {width}px {scenario.__name__}")
+            except AssertionError as error:
+                print(f"FAIL {width}px {scenario.__name__}: {str(error).splitlines()[0]}")
+                failures.append(f"{width}px {scenario.__name__}")
+        if errors:
+            failures.append(f"{width}px uncaught page errors: {errors}")
+        context.close()
+    if failures:
+        raise SystemExit("Failed: " + "; ".join(failures))
+
+
+if __name__ == "__main__":
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=ROOT)) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            with sync_playwright() as playwright:
+                path = os.environ.get("PORTFOLIO_CHROMIUM")
+                browser = playwright.chromium.launch(**({"executable_path": path} if path else {}))
+                print(f"Chromium {browser.version} | local HTTP | external requests blocked")
+                run(browser, f"http://127.0.0.1:{server.server_port}")
+                browser.close()
+        finally:
+            server.shutdown()
