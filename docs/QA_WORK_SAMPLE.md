@@ -1,0 +1,47 @@
+# QA work sample: checkout and AI review queues
+
+**Sheikh Muhammad Bilal · Software QA portfolio**
+
+This sample covers two project demos: a public React storefront and a local AI-assisted inquiry review workflow. Browser observations below come from an AI-assisted QA review. The workflow examples use fictional inputs. Neither demo handles real orders, payments, or customer outreach.
+
+## Test results at a glance
+
+| Case | Test | Expected | Observed |
+| --- | --- | --- | --- |
+| WEB-01 | Fill the cart to the KeyWave 75 stock cap of 7; try to add one more. | Quantity stays at 7 and the app explains why. | **Pass:** quantity stayed at 7, increase was disabled, and a stock-limit notice appeared. |
+| WEB-02 | With 6 KeyWave 75 units in the cart, request 2 more. | Only 1 is added, and the notice reflects the partial addition. | **Pass:** quantity reached 7; the notice reported that only 1 unit was added. |
+| WEB-03 | Submit checkout with both Email and Street address blank; other fields valid. | Both errors appear, checkout stays blocked, and focus goes to Email, the first invalid field in form order. | **Fail (focus only):** errors appeared, the cart was retained, and focus went to Street address. Reproduced at 1280px and 390px. |
+| WEB-04 | Correct the invalid fields and submit with valid demo data. | Simulated receipt appears and cart clears. | **Pass** at 1280px. No real payment or order. |
+| API-01 | POST one synthetic JSON inquiry to the local n8n test webhook. | Accepted request creates an item for human review without sending a message. | **Pass:** HTTP 201; the item appeared in the review queue. Tested once through the local webhook. |
+| DATA-01 | Send two requests with the same inquiry ID in a separate Python/SQLite harness with a stub draft generator. | One persistent review item, not two. | **Pass in the harness:** 201 for the original request, 200 for the replay, one review row. This does not verify retry behavior in n8n. |
+| AI-01 | Review the generated response for the synthetic inquiry in API-01. | Draft only states facts supported by the input. | **Fail (draft content):** it implied a prior customer relationship with no supporting input. The item stayed in human review, and no message was sent. |
+
+Storefront scope: local Chromium/Playwright preview of [revision `fd04b84`](https://github.com/Bilalshaikh32/NEXORA-TECH/tree/fd04b84e198d0da589754e7929117a0266c71ae8). The build and [10 logic tests](https://github.com/Bilalshaikh32/NEXORA-TECH/tree/fd04b84e198d0da589754e7929117a0266c71ae8/tests) passed. This is not cross-browser, deployed-site, or Selenium evidence. The webhook was exercised locally, not through Postman; negative API cases and Postman coverage are proposed rather than reported as completed.
+
+## Bug report WEB-03: checkout skips the first invalid field on focus
+
+**Steps to reproduce**
+1. Add one Pulse X1 to the bag. Open checkout.
+2. Fill name, phone, city, province and postal code with valid fictional values; leave Email and Street address blank.
+3. Select **Place demo order** and check which field receives keyboard focus.
+
+**Expected:** Email receives focus; both validation errors remain visible and there is no receipt.  
+**Actual:** Street address receives focus; both errors are visible, the one-item cart stays intact and no receipt appears. With only one field invalid, that field receives focus as expected.
+
+**Impact:** Keyboard users can be moved past the earlier error. Checkout still blocks invalid submissions.  
+**Likely cause:** [Checkout](https://github.com/Bilalshaikh32/NEXORA-TECH/blob/fd04b84e198d0da589754e7929117a0266c71ae8/src/pages/Checkout.jsx) chooses the first key in the error object; [validation](https://github.com/Bilalshaikh32/NEXORA-TECH/blob/fd04b84e198d0da589754e7929117a0266c71ae8/src/utils/validation.js) inserts the address group before Email.  
+**Fix and retest plan:** Focus the first invalid input in rendered order after validation is painted. Retest Email-only, Street-address-only, both invalid, and valid demo checkout. Fix not implemented in this sample.
+
+## AI-01: an accepted request can still produce a bad draft
+
+The inquiry reached the review queue and received the highest priority under the demo's fixed rules. That score measures priority, not whether draft claims are true. For a regression check, run a fresh fictional inquiry that specifies no relationship history. Flag any claim about past work and keep any draft pending review. A useful paired test supplies explicit relationship history and checks that the draft does not embellish it. These are proposed follow-up cases, not a claim of automated AI evaluation.
+
+## Example SQL assertion for DATA-01
+
+Illustrative query against an example queue schema; it is not copied from the replay harness. Run after both requests and bind the synthetic inquiry ID as `:inquiry_id`. The assertion passes only when the count is **1** (zero or multiple rows fail).
+
+```sql
+SELECT COUNT(*) AS review_count
+FROM review_queue
+WHERE inquiry_id = :inquiry_id;
+```
