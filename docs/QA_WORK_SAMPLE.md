@@ -30,7 +30,7 @@ Storefront scope: local Chromium/Playwright preview of [revision `fd04b84`](http
 
 **Impact:** Keyboard users can be moved past the earlier error. Checkout still blocks invalid submissions.  
 **Likely cause:** [Checkout](https://github.com/Bilalshaikh32/NEXORA-TECH/blob/fd04b84e198d0da589754e7929117a0266c71ae8/src/pages/Checkout.jsx) chooses the first key in the error object; [validation](https://github.com/Bilalshaikh32/NEXORA-TECH/blob/fd04b84e198d0da589754e7929117a0266c71ae8/src/utils/validation.js) inserts the address group before Email.  
-**Fix and retest plan:** Focus the first invalid input in rendered order after validation is painted. Retest Email-only, Street-address-only, both invalid, and valid demo checkout. Fix not implemented in this sample.
+**Fix and retest plan:** Focus the first invalid input in rendered order after validation is painted. Retest Email-only, Street-address-only, both invalid, and valid demo checkout. The [checkout fix PR](https://github.com/Bilalshaikh32/NEXORA-TECH/pull/1) reproduced the original failure, then passed the fix at desktop and mobile viewport widths. The original result above remains the baseline. The proposed fix is not yet merged.
 
 ## AI-01: an accepted request can still produce a bad draft
 
@@ -45,3 +45,8 @@ SELECT COUNT(*) AS review_count
 FROM review_queue
 WHERE inquiry_id = :inquiry_id;
 ```
+
+## Reproduce related checks
+
+- **Web interaction:** [Portfolio filter-focus regression](https://github.com/Bilalshaikh32/Bilal_Portfolio/pull/2) records the failing baseline and seven passing local Chromium checks after the change.
+- **API and database:** [Runnable local inquiry lab](https://github.com/Bilalshaikh32/Bilal_Portfolio/tree/qa/local-inquiry-evidence-lab/qa-lab). The lab is a separate synthetic fixture, not the n8n workflow described above. Python HTTP/SQLite integration checks passed **6/6**. Newman 6.2.3 ran the exported Postman collection: **5 requests, 15 assertions, 0 failures**. SQL verified one row for the original ID, the original topic unchanged, and zero invalid rows persisted. No production systems, real records, or outbound communication were used.
