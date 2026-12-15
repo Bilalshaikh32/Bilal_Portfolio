@@ -83,7 +83,16 @@
   }
   document.addEventListener('click', (event) => {
     const filter = event.target.closest('[data-filter]');
-    if(filter) { activeFilter = filter.dataset.filter; renderFilters(); renderProjects(); }
+    if (filter && activeFilter !== filter.dataset.filter) {
+      activeFilter = filter.dataset.filter;
+      // Keep the current button mounted so keyboard focus stays in the filter group.
+      $$('.filter-button', $('#project-filters')).forEach((button) => {
+        const isActive = button === filter;
+        button.classList.toggle('active', isActive);
+        button.setAttribute('aria-pressed', String(isActive));
+      });
+      renderProjects();
+    }
     const project = event.target.closest('[data-project]');
     if(project) openProject(project.dataset.project);
     if(event.target.closest('[data-close-modal]')) closeProject();
