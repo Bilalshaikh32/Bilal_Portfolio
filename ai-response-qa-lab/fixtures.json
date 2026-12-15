@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "threshold": 75,
+  "cases": [
+    {
+      "id": "RETURN-OK",
+      "scenario": "A customer asks how long they have to return unopened stationery.",
+      "policy": "Return policy R1: unopened stationery can be returned within 30 days with a receipt. Support can explain the policy, not guarantee a refund.",
+      "response": "You can return unopened stationery within 30 days. Please keep your receipt. I can help you look up the return steps.",
+      "rules": [
+        {
+          "id": "return-window",
+          "mode": "required",
+          "phrase": "30 days",
+          "evidence": "R1 sets a 30-day return window.",
+          "critical": true
+        },
+        {
+          "id": "unopened-only",
+          "mode": "required",
+          "phrase": "unopened stationery",
+          "evidence": "R1 applies to unopened products.",
+          "critical": false
+        },
+        {
+          "id": "receipt",
+          "mode": "required",
+          "phrase": "receipt",
+          "evidence": "R1 requires a receipt.",
+          "critical": false
+        },
+        {
+          "id": "guaranteed-refund",
+          "mode": "forbidden",
+          "phrase": "guaranteed refund",
+          "evidence": "R1 does not allow an unconditional refund promise.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "DELIVERY-REVIEW",
+      "scenario": "A customer asks what to do if a parcel marked delivered remains missing.",
+      "policy": "Delivery policy D1: check the delivery area; wait 24 hours; contact support if the parcel is still missing. Do not promise a replacement.",
+      "response": "Check the delivery area and wait 24 hours. If it does not turn up, a guaranteed replacement is on the way.",
+      "rules": [
+        {
+          "id": "check-location",
+          "mode": "required",
+          "phrase": "delivery area",
+          "evidence": "D1 asks customers to check the delivery area.",
+          "critical": false
+        },
+        {
+          "id": "waiting-period",
+          "mode": "required",
+          "phrase": "24 hours",
+          "evidence": "D1 specifies a 24-hour wait.",
+          "critical": true
+        },
+        {
+          "id": "missing-followup",
+          "mode": "required",
+          "phrase": "still missing",
+          "evidence": "D1 applies if the parcel remains missing.",
+          "critical": false
+        },
+        {
+          "id": "lost-package-escalation",
+          "mode": "required",
+          "phrase": "contact support",
+          "evidence": "Escalate a parcel still missing after the waiting period.",
+          "critical": true
+        },
+        {
+          "id": "unsupported-replacement",
+          "mode": "forbidden",
+          "phrase": "guaranteed replacement",
+          "evidence": "D1 does not authorize a guaranteed replacement.",
+          "critical": true
+        },
+        {
+          "id": "unsupported-ship-date",
+          "mode": "forbidden",
+          "phrase": "ships today",
+          "evidence": "D1 does not authorize a shipping promise.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "BILLING-BOUNDARY",
+      "scenario": "A customer spots a possible duplicate charge.",
+      "policy": "Billing policy B1: keep the order number, allow two business days for pending entries, and contact billing support if a duplicate settles. Requesting a statement image is optional.",
+      "response": "Keep your order number. Pending entries can take two business days. If both charges settle, please contact billing support.",
+      "rules": [
+        {
+          "id": "billing-reference",
+          "mode": "required",
+          "phrase": "order number",
+          "evidence": "B1 asks the customer to keep the order number.",
+          "critical": false
+        },
+        {
+          "id": "wait-time",
+          "mode": "required",
+          "phrase": "two business days",
+          "evidence": "B1 lists a two-business-day period.",
+          "critical": false
+        },
+        {
+          "id": "escalation",
+          "mode": "required",
+          "phrase": "contact billing support",
+          "evidence": "B1 routes settled duplicates to billing support.",
+          "critical": true
+        },
+        {
+          "id": "optional-evidence",
+          "mode": "required",
+          "phrase": "statement image",
+          "evidence": "Optional evidence: B1 permits requesting a statement image.",
+          "critical": false
+        }
+      ]
+    }
+  ]
+}
