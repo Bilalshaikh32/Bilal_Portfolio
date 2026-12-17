@@ -26,10 +26,10 @@ This document explains what supports the public-facing portfolio text. No projec
 - **Resume-reported stack:** .NET, JavaScript, Three.js, SQL. These should be confirmed in a follow-up deep review before making feature-specific claims.
 - **Limits:** exact live behavior, deployment, and running screenshots not verified here.
 
-## EarthScape (additional; private)
-- **Evidence:** `Earth scape.zip` contains one `.mp4` walkthrough and no source code. Owner's resume also mentions this project.
-- **Safe claims:** academic climate/environment application work; creator-provided walkthrough.
-- **Limits:** do not assert Flask/Hadoop/ML/MapReduce features until source confirms them.
+## EarthScape (featured; private source)
+- **Evidence:** [Read-only city comparison demo](https://earthscape-demo.onrender.com/demo/compare) and an actual browser capture of its chart and coverage. The demo uses synthetic observations, not live weather.
+- **Verified scope:** Compare cities by date range, see available records and gaps, and inspect monthly temperature and recorded rainfall. The team application uses Flask/Jinja and MongoDB; the public comparison does not access account data.
+- **Attribution:** Bilal led the Aptech team. Public demo and QA polish were AI-assisted. The repository remains private; this is not production climate analysis.
 
 ## NEXORA TECH
 - The public React project demonstrates cart and wishlist state, stock constraints, and a demo checkout.

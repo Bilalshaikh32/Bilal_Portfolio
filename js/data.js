@@ -36,7 +36,27 @@ window.PORTFOLIO_DATA = {
       status: 'Personal frontend project · Public source'
     },
     {
-      id: 'eventsphere', number: '02', title: 'EventSphere', descriptor: 'EVENT MANAGEMENT PLATFORM',
+      id: 'earthscape', number: '02', title: 'EarthScape', descriptor: 'CLIMATE DATA DASHBOARD',
+      summary: 'Compare Karachi and Lahore across a date range. The live demo shows monthly temperature trends, recorded rainfall and where data is missing.',
+      category: 'Data', featured: true, tags: ['Python', 'Flask', 'MongoDB', 'Data Visualization'],
+      contributionLabel: 'My role',
+      contribution: 'I led our Aptech team, shared the project brief and invited feedback. The original application was a team project; the public demo and QA polish were AI-assisted.',
+      challenge: 'Comparisons can be misleading when two cities have different numbers of readings. The interface makes missing observations visible instead of treating them as zero.',
+      implementation: 'Pick two cities and a date range to compare temperature and recorded rainfall. A monthly chart, matching-date temperature comparison, and source CSV make the results easier to check.',
+      technical: 'The team app uses Flask, Jinja templates and MongoDB. The public comparison is read-only and uses a bundled synthetic dataset, separate from account data.',
+      evidence: 'The screenshot shows the running comparison with sample data. Use the live link to change the dates and inspect the monthly results.',
+      limitations: 'Sample data only, not live weather or a basis for real climate conclusions. The source repository remains private.',
+      flow: ['Select cities and dates', 'Compare observations and coverage', 'Review the chart, table and source CSV'],
+      facts: ['Date-range comparison', 'Missing observations are shown explicitly', 'Downloadable synthetic source data'],
+      repository: null, repositoryText: 'Private repository',
+      demoLink: { href: 'https://earthscape-demo.onrender.com/demo/compare', label: 'Try Live Demo' },
+      screenshots: [
+        { src: 'assets/earthscape-compare.webp', alt: 'EarthScape running demo comparing Karachi and Lahore, with coverage counts and a monthly temperature chart', caption: 'Running EarthScape comparison using synthetic daily observations.', width: 960, height: 996 }
+      ],
+      status: 'Academic team project · Public synthetic demo'
+    },
+    {
+      id: 'eventsphere', number: '03', title: 'EventSphere', descriptor: 'EVENT MANAGEMENT PLATFORM',
       summary: 'A multi-role event and expo management application with dashboards for different participants, event administration and booth workflows.',
       category: 'Full Stack', featured: true, tags: ['React', 'Express.js', 'MongoDB', 'Redux Toolkit'],
       contribution: 'I worked on React dashboards and connected them to REST APIs for the event-management project.',
@@ -50,7 +70,7 @@ window.PORTFOLIO_DATA = {
       repository: null, repositoryText: 'Private repository', status: 'Academic full-stack project · Private code', art: 'event'
     },
     {
-      id: 'dispatchguard', number: '03', title: 'DispatchGuard QA', descriptor: 'BROWSER, API AND DATA TESTING', category: 'QA', featured: true,
+      id: 'dispatchguard', number: '04', title: 'DispatchGuard QA', descriptor: 'BROWSER, API AND DATA TESTING', category: 'QA', featured: true,
       summary: 'An AI-assisted QA case study that found a stock discrepancy after a cancellation and verified the fix.',
       tags: ['Playwright', 'TypeScript', 'REST API', 'SQLite'],
       challenge: 'A cancellation returned HTTP 200 even though inventory stayed at five units instead of returning to eight.',
@@ -70,7 +90,7 @@ window.PORTFOLIO_DATA = {
       status: 'AI-assisted QA project · Public source'
     },
     {
-      id: 'leadflow', number: '04', title: 'LeadFlow AI', descriptor: 'BUSINESS WORKFLOW AUTOMATION',
+      id: 'leadflow', number: '05', title: 'LeadFlow AI', descriptor: 'BUSINESS WORKFLOW AUTOMATION',
       summary: 'A local-first Python dashboard that connects business discovery, website auditing, personalized outreach drafts and Excel reporting.',
       category: 'Automation', featured: false, tags: ['Python', 'Streamlit', 'Playwright', 'APIs'],
       contributionLabel: 'Project scope',
@@ -85,7 +105,7 @@ window.PORTFOLIO_DATA = {
       repository: 'https://github.com/Bilalshaikh32/LeadFlowAI', repositoryText: 'Project repository overview', status: 'Personal automation project · Local-first', art: 'leadflow'
     },
     {
-      id: 'vaccination', number: '05', title: 'Vaccination Booking', descriptor: 'APPOINTMENT MANAGEMENT',
+      id: 'vaccination', number: '06', title: 'Vaccination Booking', descriptor: 'APPOINTMENT MANAGEMENT',
       summary: 'An academic PHP web project exploring registration, sign-in, vaccination appointments and administration.',
       category: 'Full Stack', featured: false, tags: ['PHP', 'HTML', 'CSS', 'Web Forms'],
       contributionLabel: 'Project scope',
@@ -98,21 +118,6 @@ window.PORTFOLIO_DATA = {
       flow: ['Account and login pages', 'Appointment booking forms', 'Administrative pages'],
       facts: ['Registration and login pages', 'Vaccination appointment booking', 'Admin-related management pages'],
       repository: 'https://github.com/Bilalshaikh32/Vaccination_Booking_System', repositoryText: 'View GitHub source', status: 'Academic project · Public repository', art: 'vaccination'
-    },
-    {
-      id: 'earthscape', number: '06', title: 'EarthScape', descriptor: 'CLIMATE DATA PROJECT',
-      summary: 'An academic project exploring climate and environmental information through a digital application concept.',
-      category: 'Data', featured: false, tags: ['Climate', 'Data', 'Academic Project'],
-      contributionLabel: 'My role',
-      contribution: 'I coordinated the Aptech team by sharing the project brief and inviting feedback. The walkthrough represents the team’s work.',
-      challenge: 'Climate information often needs a clear interface before people can understand or compare environmental data.',
-      implementation: 'A project walkthrough was provided. The uploaded Earth scape.zip contains a video but no code, so detailed claims about the implementation stack are deliberately left unconfirmed.',
-      technical: 'The creator’s resume references a web application and authentication/data storage, but the supplied archive alone does not independently confirm the runtime stack or application behavior.',
-      evidence: 'Earth scape.zip includes Earth scape.mp4. This is an author-provided walkthrough, not a code archive or independently tested deployment.',
-      limitations: 'Source, full stack and live features need confirmation. A public code link and running-app captures are not available.',
-      flow: ['Environmental data focus', 'App walkthrough supplied', 'Source verification pending'],
-      facts: ['Climate and environmental information focus', 'Author-provided walkthrough video', 'Technical claims pending source review'],
-      repository: null, repositoryText: 'Private repository', status: 'Academic project · Walkthrough only', art: 'earthscape'
     }
   ]
 };

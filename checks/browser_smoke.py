@@ -73,6 +73,35 @@ def run(browser, origin):
             expect(page.get_by_role("heading", name="DispatchGuard QA")).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), "Unexpected horizontal overflow"
 
+        def earthscape_evidence():
+            demo_url = "https://earthscape-demo.onrender.com/demo/compare"
+            featured_card = page.locator("#project-grid > article").nth(1)
+            expect(featured_card.get_by_role("heading")).to_have_text("EarthScape")
+            expect(featured_card.get_by_text("FEATURED", exact=True)).to_be_visible()
+            expect(featured_card.get_by_role("link", name="Try Live Demo")).to_have_attribute("href", demo_url)
+            data_filter = page.get_by_role("button", name="Data", exact=True)
+            data_filter.click()
+            expect(data_filter).to_have_attribute("aria-pressed", "true")
+            card = page.locator("#project-grid > article")
+            expect(card).to_have_count(1)
+            shot = card.get_by_role("img")
+            shot.scroll_into_view_if_needed()
+            expect(shot).to_be_visible()
+            expect(shot).to_have_js_property("naturalWidth", 960)
+            trigger = card.get_by_role("button", name="View EarthScape details")
+            trigger.focus()
+            page.keyboard.press("Enter")
+            modal = page.get_by_role("dialog")
+            expect(modal.get_by_role("link", name="Try Live Demo")).to_have_attribute("href", demo_url)
+            expect(modal.get_by_text("Private repository — no public source link")).to_be_visible()
+            expect(modal.get_by_text("I led our Aptech team", exact=False)).to_be_visible()
+            modal_shot = modal.locator(".case-screens img")
+            modal_shot.scroll_into_view_if_needed()
+            expect(modal_shot).to_have_js_property("naturalWidth", 960)
+            assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), "Unexpected horizontal overflow"
+            page.keyboard.press("Escape")
+            expect(trigger).to_be_focused()
+
         def contact():
             submit = page.get_by_role("button", name="Create email draft")
             submit.click()
@@ -96,7 +125,7 @@ def run(browser, origin):
             expect(menu).to_have_attribute("aria-expanded", "false")
             expect(menu).to_be_focused()
 
-        scenarios = [filters, dialog, project_evidence, contact] + ([mobile_nav] if width == 390 else [])
+        scenarios = [filters, dialog, project_evidence, earthscape_evidence, contact] + ([mobile_nav] if width == 390 else [])
         for scenario in scenarios:
             try:
                 page.reload()

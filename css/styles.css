@@ -85,3 +85,9 @@ html[data-theme='light']{color-scheme:light;--bg:#f8f7fd;--bg-2:#f0eff9;--surfac
 .case-screens figure{margin:0}
 .case-screens img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:12px}
 .case-screens figcaption{margin-top:6px}
+
+/* Project card actions share the portfolio's existing violet/cyan palette. */
+.project-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.project-demo-link{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid var(--border-hover);border-radius:7px;background:var(--violet-soft);color:var(--text);font:600 10px var(--mono);white-space:nowrap}
+.project-demo-link:hover{border-color:var(--violet);text-decoration:underline}
+.project-demo-link .icon{width:13px;height:13px}
