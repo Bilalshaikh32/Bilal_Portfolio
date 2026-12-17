@@ -41,7 +41,7 @@ def run(browser, origin):
             all_projects.focus()
             page.keyboard.press("Space")
             expect(all_projects).to_be_focused(timeout=700)
-            expect(page.locator("#project-grid > article")).to_have_count(5)
+            expect(page.locator("#project-grid > article")).to_have_count(6)
 
         def dialog():
             trigger = page.get_by_role("button", name="View LeadFlow AI details")
@@ -51,6 +51,27 @@ def run(browser, origin):
             page.keyboard.press("Escape")
             expect(page.get_by_role("dialog")).to_be_hidden()
             expect(trigger).to_be_focused()
+
+        def project_evidence():
+            first_card = page.locator("#project-grid > article").first
+            expect(first_card.get_by_role("heading")).to_have_text("NEXORA TECH")
+            expect(first_card.get_by_role("img")).to_have_attribute("alt", "NEXORA TECH demo storefront in Chromium")
+            first_card.get_by_role("button", name="View NEXORA TECH details").click()
+            modal = page.get_by_role("dialog")
+            expect(modal.get_by_role("heading", name="What I personally built")).to_be_visible()
+            expect(modal.get_by_role("link", name="View storefront source")).to_have_attribute("href", "https://github.com/Bilalshaikh32/NEXORA-TECH")
+            shots = modal.locator(".case-screens img")
+            expect(shots).to_have_count(2)
+            for shot in shots.all():
+                shot.scroll_into_view_if_needed()
+                expect(shot).to_be_visible()
+                assert shot.evaluate("img => img.complete && img.naturalWidth > 0"), "Screenshot failed to load"
+            page.keyboard.press("Escape")
+            qa_filter = page.get_by_role("button", name="QA", exact=True)
+            qa_filter.click()
+            expect(page.locator("#project-grid > article")).to_have_count(1)
+            expect(page.get_by_role("heading", name="DispatchGuard QA")).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), "Unexpected horizontal overflow"
 
         def contact():
             submit = page.get_by_role("button", name="Create email draft")
@@ -75,7 +96,7 @@ def run(browser, origin):
             expect(menu).to_have_attribute("aria-expanded", "false")
             expect(menu).to_be_focused()
 
-        scenarios = [filters, dialog, contact] + ([mobile_nav] if width == 390 else [])
+        scenarios = [filters, dialog, project_evidence, contact] + ([mobile_nav] if width == 390 else [])
         for scenario in scenarios:
             try:
                 page.reload()

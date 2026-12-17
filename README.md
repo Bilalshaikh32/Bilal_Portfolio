@@ -6,7 +6,7 @@ A static frontend portfolio developed for a frontend internship project. It uses
 
 ## Review in 60 seconds
 
-- **Project gallery:** filter five case studies by category and open their details. Each case study separates what the repository demonstrates from what has not been verified. The cover artwork is illustrative, not an app screenshot.
+- **Project gallery:** filter six case studies by category and open their details. Each case study separates what the repository demonstrates from what has not been verified. NEXORA and DispatchGuard include real captures from demo/test runs; other artwork is explicitly illustrative.
 - **Contact:** validates input and prepares a draft for the visitor. It does not send email or save submissions.
 - **QA:** the [work sample](docs/QA_WORK_SAMPLE.md) documents checkout, API and AI-draft testing in separate demo projects. The regression below covers this portfolio itself.
 
@@ -26,7 +26,7 @@ Open http://127.0.0.1:8000/. Stop the server with Ctrl+C. A static deployment sh
 
 **Change:** keep the filter buttons mounted and update their visual and pressed states in place. Re-render only the card grid.
 
-**After:** Enter filters to one card and keeps focus on Automation; Space on All restores five cards and keeps focus on All. The targeted case passed at both viewport widths.
+**After:** Enter filters to one card and keeps focus on Automation; Space on All restores all cards and keeps focus on All. The targeted case passed at both viewport widths.
 
 | Local smoke check | 1280px | 390px |
 | --- | --- | --- |
