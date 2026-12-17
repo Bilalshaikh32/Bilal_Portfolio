@@ -1,6 +1,6 @@
 # Project evidence, scope and honest portfolio claims
 
-This document explains what supports the public-facing portfolio text. No project source or private credentials are bundled with this website. Project covers are illustrative. A future update can include real running-app screenshots after the owner obtains them.
+This document explains what supports the public-facing portfolio text. No project source or private credentials are bundled with this website. NEXORA and DispatchGuard feature real app captures from synthetic demo/test runs. Other project covers are illustrations.
 
 ## EventSphere (featured; private)
 - **Source reviewed:** `eventsphere-complete-v4.zip`, including setup README, React frontend components/pages and Express backend models/routes/controllers.
@@ -30,3 +30,12 @@ This document explains what supports the public-facing portfolio text. No projec
 - **Evidence:** `Earth scape.zip` contains one `.mp4` walkthrough and no source code. Owner's resume also mentions this project.
 - **Safe claims:** academic climate/environment application work; creator-provided walkthrough.
 - **Limits:** do not assert Flask/Hadoop/ML/MapReduce features until source confirms them.
+
+## NEXORA TECH
+- The public React project demonstrates cart and wishlist state, stock constraints, and a demo checkout.
+- Storefront and checkout screenshots use synthetic content. They are not evidence of live payment processing.
+- The AI-assisted keyboard focus fix and regression results are documented in NEXORA TECH pull request #1.
+
+## DispatchGuard QA
+- The screenshot comes from the repository’s desktop Chromium evidence; the app uses synthetic data.
+- Hosted release testing passed 21 checks after an inventory fix. The case study discloses the AI-assisted project scope.

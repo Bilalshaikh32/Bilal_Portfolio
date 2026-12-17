@@ -17,6 +17,8 @@
   }
 
   function coverMarkup(project) {
+    const screenshot = project.screenshots?.[0];
+    if (screenshot) return `<div class="project-art real-project-art"><img src="${escapeHTML(screenshot.src)}" alt="${escapeHTML(screenshot.alt)}" width="1440" height="960" loading="lazy" decoding="async"><span class="art-caption">APP SCREENSHOT</span></div>`;
     const name = project.art;
     if (name === 'event') return `<div class="project-art art-event" aria-label="Illustrative EventSphere interface artwork"><div class="art-orbit art-orbit-one"></div><div class="event-window"><div class="event-window-top"><span class="event-logo">EVENT<span>SPHERE</span></span><div class="fake-dots"><i></i><i></i><i></i></div></div><div class="event-window-content"><div class="event-window-menu"><span class="menu-tiny active"></span><span class="menu-tiny"></span><span class="menu-tiny"></span><span class="menu-tiny"></span></div><div class="event-panel"><div class="panel-eyebrow">EVENT OVERVIEW</div><div class="fake-bar-long"></div><div class="event-stat-row"><div><small>ACTIVE EVENTS</small><strong>—</strong></div><div><small>EXHIBITORS</small><strong>—</strong></div><div><small>SESSIONS</small><strong>—</strong></div></div><div class="event-chart"><span style="height:43%"></span><span style="height:72%"></span><span style="height:54%"></span><span style="height:89%"></span><span style="height:63%"></span><span style="height:100%"></span><span style="height:76%"></span><span style="height:93%"></span></div></div></div></div><div class="art-float art-float-event">✳&nbsp; MULTI-ROLE SYSTEM</div><span class="art-caption">ILLUSTRATIVE PROJECT COVER</span></div>`;
     if (name === 'leadflow') return `<div class="project-art art-leadflow" aria-label="Illustrative LeadFlow AI workflow artwork"><div class="flow-grid"></div><div class="lead-window"><div class="lead-header"><span class="lead-mark">✳</span> leadflow<span>.ai</span><span class="lead-pill">● ACTIVE</span></div><div class="lead-subtitle">Your next opportunities, uncovered.</div><div class="lead-search"><span>Website audit & outreach</span> ${icon('arrow')}</div><div class="lead-columns"><div><span>LEADS FOUND</span><strong>128</strong><i></i></div><div><span>AUDITS RUN</span><strong>96</strong><i></i></div></div><div class="lead-bars"><div><span>Northstar Studio</span><b></b></div><div><span>Nova Digital Co.</span><b></b></div><div><span>Brightform Media</span><b></b></div></div></div><div class="lead-floating">AUTOMATE <span>→</span> ANALYZE <span>→</span> EXPORT</div><span class="art-caption">ILLUSTRATIVE PROJECT COVER</span></div>`;
@@ -25,7 +27,7 @@
     return `<div class="project-art art-earth" aria-label="Illustrative EarthScape climate project artwork"><div class="earth-globe"><span class="earth-continent continent-a"></span><span class="earth-continent continent-b"></span><span class="earth-continent continent-c"></span><span class="earth-lat lat-a"></span><span class="earth-lat lat-b"></span></div><div class="earth-heading">EARTH<span>SCAPE</span></div><div class="earth-sub">DATA FOR A CHANGING PLANET</div><div class="earth-detail">◉ ENVIRONMENTAL INSIGHTS <span>↗</span></div><span class="art-caption">ILLUSTRATIVE PROJECT COVER</span></div>`;
   }
 
-  const filters = ['All', 'Full Stack', 'Automation', 'Web', 'Data'];
+  const filters = ['All', 'Full Stack', 'Automation', 'Web', 'QA', 'Data'];
   let activeFilter = 'All';
   function renderFilters() {
     $('#project-filters').innerHTML = filters.map(f => `<button type="button" class="filter-button ${f === activeFilter ? 'active' : ''}" data-filter="${escapeHTML(f)}" aria-pressed="${f === activeFilter}">${escapeHTML(f)}</button>`).join('');
@@ -33,7 +35,7 @@
   function renderProjects() {
     const projects = activeFilter === 'All' ? data.projects : data.projects.filter(p => p.category === activeFilter);
     $('#projects-count').textContent = String(projects.length).padStart(2,'0') + (projects.length === 1 ? ' PROJECT' : ' PROJECTS');
-    $('#project-grid').innerHTML = projects.map((project, idx) => `<article class="project-card ${activeFilter==='All' ? ['span-seven','span-five','span-six','span-three','span-three'][idx] : 'span-six'} ${project.featured ? 'featured' : ''} reveal is-visible"><div class="project-card-inner"><div class="project-card-media">${coverMarkup(project)}<div class="project-hover-overlay"><span>EXPLORE CASE STUDY ${icon('diagonal')}</span></div></div><div class="project-card-body"><div class="project-overline"><span>${project.number} / ${escapeHTML(project.descriptor)}</span>${project.featured ? '<span class="featured-label">FEATURED</span>' : ''}</div><div class="project-title-row"><h3>${escapeHTML(project.title)}</h3><button class="project-view" type="button" data-project="${escapeHTML(project.id)}" aria-label="View ${escapeHTML(project.title)} details">${icon('diagonal')}</button></div><p>${escapeHTML(project.summary)}</p><div class="project-bottom"><div class="project-tags">${project.tags.slice(0,4).map(tag=>`<span>${escapeHTML(tag)}</span>`).join('')}</div><button class="project-detail-link" type="button" data-project="${escapeHTML(project.id)}">Case study ${icon('arrow')}</button></div></div></div></article>`).join('');
+    $('#project-grid').innerHTML = projects.map((project, idx) => `<article class="project-card ${activeFilter==='All' ? (['span-seven','span-five'][idx] || 'span-six') : 'span-six'} ${project.featured ? 'featured' : ''} reveal is-visible"><div class="project-card-inner"><div class="project-card-media">${coverMarkup(project)}<div class="project-hover-overlay"><span>EXPLORE CASE STUDY ${icon('diagonal')}</span></div></div><div class="project-card-body"><div class="project-overline"><span>${project.number} / ${escapeHTML(project.descriptor)}</span>${project.featured ? '<span class="featured-label">FEATURED</span>' : ''}</div><div class="project-title-row"><h3>${escapeHTML(project.title)}</h3><button class="project-view" type="button" data-project="${escapeHTML(project.id)}" aria-label="View ${escapeHTML(project.title)} details">${icon('diagonal')}</button></div><p>${escapeHTML(project.summary)}</p><div class="project-bottom"><div class="project-tags">${project.tags.slice(0,4).map(tag=>`<span>${escapeHTML(tag)}</span>`).join('')}</div><button class="project-detail-link" type="button" data-project="${escapeHTML(project.id)}">Case study ${icon('arrow')}</button></div></div></div></article>`).join('');
     setupTilt();
   }
 
@@ -48,8 +50,8 @@
       <div class="modal-overline">CASE STUDY / ${escapeHTML(p.number)} <span>✳</span> ${escapeHTML(p.descriptor)}</div>
       <h2 id="modal-title">${escapeHTML(p.title)}</h2>
       <p class="modal-lead">${escapeHTML(p.summary)}</p>
-      <div class="modal-art">${coverMarkup(p)}</div>
-      <p class="case-art-note">Visual concept cover — not a screenshot of the running application.</p>
+      ${p.contribution ? `<section class="case-contribution"><h3>${escapeHTML(p.contributionLabel || 'What I personally built')}</h3><p>${escapeHTML(p.contribution)}</p></section>` : ''}
+      ${p.screenshots?.length ? `<section class="case-screens" aria-label="Running app screenshots">${p.screenshots.map(shot => `<figure><img src="${escapeHTML(shot.src)}" alt="${escapeHTML(shot.alt)}" loading="lazy" decoding="async"><figcaption>${escapeHTML(shot.caption)}</figcaption></figure>`).join('')}</section>` : `<div class="modal-art">${coverMarkup(p)}</div><p class="case-art-note">Illustrative cover, not a running app screenshot.</p>`}
       <div class="case-topics">
         <section class="case-topic"><span class="case-topic-num">01 / CONTEXT</span><h3>The challenge</h3><p>${escapeHTML(p.challenge)}</p></section>
         <section class="case-topic"><span class="case-topic-num">02 / APPROACH</span><h3>What the implementation includes</h3><p>${escapeHTML(p.implementation)}</p></section>
@@ -67,6 +69,7 @@
       <div class="modal-tech">${p.tags.map(t=>`<span>${escapeHTML(t)}</span>`).join('')}</div>
       <div class="modal-actions">
         ${p.repository ? `<a class="button button-primary" href="${p.repository}" target="_blank" rel="noopener noreferrer">${escapeHTML(p.repositoryText)} ${icon('diagonal')}</a>` : `<span class="private-note">${escapeHTML(p.repositoryText)} — no public source link</span>`}
+        ${p.evidenceLink ? `<a class="button button-secondary" href="${escapeHTML(p.evidenceLink.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(p.evidenceLink.label)} ${icon('diagonal')}</a>` : ''}
         <span class="modal-status">${escapeHTML(p.status)}</span>
       </div>`;
     modal.hidden = false;
