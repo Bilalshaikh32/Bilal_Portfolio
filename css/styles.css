@@ -91,3 +91,25 @@ html[data-theme='light']{color-scheme:light;--bg:#f8f7fd;--bg-2:#f0eff9;--surfac
 .project-demo-link{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid var(--border-hover);border-radius:7px;background:var(--violet-soft);color:var(--text);font:600 10px var(--mono);white-space:nowrap}
 .project-demo-link:hover{border-color:var(--violet);text-decoration:underline}
 .project-demo-link .icon{width:13px;height:13px}
+
+/* Project gallery: readable app captures with one keyboard entry per case. */
+.project-card-inner{position:relative;display:flex;flex-direction:column;transform-style:flat}
+.project-card-media{border-bottom:1px solid var(--border)}
+.project-card .project-art{height:auto;aspect-ratio:16/10}
+.real-project-art{background:linear-gradient(145deg,#28203c,#181522);padding:13px}
+.real-project-art::after,.project-pending::after{content:none}
+.real-project-art img{object-fit:contain;object-position:center;border-radius:9px;position:relative;z-index:1}
+.real-project-art .art-caption{left:17px;bottom:17px;font-size:8px;line-height:1.3;letter-spacing:.08em;font-weight:700}
+.project-pending{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:clamp(20px,5vw,42px);background:linear-gradient(135deg,var(--surface),var(--bg));color:var(--muted);font-size:13px}
+.project-pending strong{color:var(--text);font:650 clamp(24px,4vw,44px) var(--heading);letter-spacing:-.04em}
+.project-pending-index{color:var(--violet);font:600 10px var(--mono);letter-spacing:.12em}
+.project-card-body{display:flex;flex-direction:column;flex:1}
+.project-bottom{margin-top:auto}
+.project-detail-link{min-height:36px;font-size:12px;font-weight:700}
+.project-detail-link::after{content:"";position:absolute;inset:0;z-index:2;border-radius:22px}
+.project-card-inner:has(.project-detail-link:focus-visible){outline:2px solid var(--violet);outline-offset:3px}
+.project-demo-link{position:relative;z-index:3;min-height:36px}
+.case-screen-link{display:block;border-radius:12px}
+.case-screen-link:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+@media(max-width:690px){.real-project-art{padding:8px}.real-project-art .art-caption{left:12px;bottom:12px}.project-card-body>p{margin-bottom:17px}}
+.case-screen-narrow{width:min(100%,390px);justify-self:center}

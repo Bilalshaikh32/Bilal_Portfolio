@@ -18,6 +18,12 @@ class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *_args):
         pass
 
+    def copyfile(self, source, outputfile):
+        try:
+            super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
 
 def run(browser, origin):
     failures = []
@@ -61,7 +67,7 @@ def run(browser, origin):
             expect(modal.get_by_role("heading", name="What I personally built")).to_be_visible()
             expect(modal.get_by_role("link", name="View storefront source")).to_have_attribute("href", "https://github.com/Bilalshaikh32/NEXORA-TECH")
             shots = modal.locator(".case-screens img")
-            expect(shots).to_have_count(2)
+            expect(shots).to_have_count(3)
             for shot in shots.all():
                 shot.scroll_into_view_if_needed()
                 expect(shot).to_be_visible()
@@ -87,7 +93,7 @@ def run(browser, origin):
             shot = card.get_by_role("img")
             shot.scroll_into_view_if_needed()
             expect(shot).to_be_visible()
-            expect(shot).to_have_js_property("naturalWidth", 960)
+            expect(shot).to_have_js_property("naturalWidth", 1440)
             trigger = card.get_by_role("button", name="View EarthScape details")
             trigger.focus()
             page.keyboard.press("Enter")
@@ -98,12 +104,41 @@ def run(browser, origin):
             )
             expect(modal.get_by_text("Private repository — no public source link")).to_be_visible()
             expect(modal.get_by_text("I led our Aptech team", exact=False)).to_be_visible()
-            modal_shot = modal.locator(".case-screens img")
+            modal_shot = modal.locator(".case-screens img").first
             modal_shot.scroll_into_view_if_needed()
-            expect(modal_shot).to_have_js_property("naturalWidth", 960)
+            expect(modal_shot).to_have_js_property("naturalWidth", 1440)
             assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), "Unexpected horizontal overflow"
             page.keyboard.press("Escape")
             expect(trigger).to_be_focused()
+
+        def gallery():
+            cards = page.locator("#project-grid > article")
+            expect(cards).to_have_count(6)
+            for card in cards.all():
+                trigger = card.get_by_role("button", name="View ", exact=False)
+                title = card.get_by_role("heading").text_content()
+                cover = card.locator(".project-card-media")
+                cover.scroll_into_view_if_needed()
+                bounds = cover.bounding_box()
+                page.mouse.click(bounds["x"] + bounds["width"] / 2, bounds["y"] + bounds["height"] / 2)
+                modal = page.get_by_role("dialog")
+                expect(modal.get_by_role("heading", level=2)).to_have_text(title)
+                cover_image = cover.locator("img")
+                expect(cover_image).to_have_count(1)
+                expect(cover_image).not_to_have_js_property("naturalWidth", 0)
+                full = modal.locator(".case-screen-link").first
+                expect(full).to_have_attribute("href", cover_image.get_attribute("src"))
+                expect(full).to_have_attribute("target", "_blank")
+                for screenshot in modal.locator(".case-screens img").all():
+                    screenshot.scroll_into_view_if_needed()
+                    expect(screenshot).not_to_have_js_property("naturalWidth", 0)
+                page.keyboard.press("Escape")
+                trigger.focus()
+                page.keyboard.press("Enter")
+                expect(modal).to_be_visible()
+                page.keyboard.press("Escape")
+                expect(trigger).to_be_focused()
+            assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), "Gallery overflows viewport"
 
         def contact():
             submit = page.get_by_role("button", name="Create email draft")
@@ -128,7 +163,7 @@ def run(browser, origin):
             expect(menu).to_have_attribute("aria-expanded", "false")
             expect(menu).to_be_focused()
 
-        scenarios = [filters, dialog, project_evidence, earthscape_evidence, contact] + ([mobile_nav] if width == 390 else [])
+        scenarios = [filters, dialog, project_evidence, earthscape_evidence, gallery, contact] + ([mobile_nav] if width == 390 else [])
         for scenario in scenarios:
             try:
                 page.reload()

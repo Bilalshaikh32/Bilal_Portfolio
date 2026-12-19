@@ -30,8 +30,9 @@ window.PORTFOLIO_DATA = {
       repository: 'https://github.com/Bilalshaikh32/NEXORA-TECH', repositoryText: 'View storefront source',
       evidenceLink: { href: 'https://github.com/Bilalshaikh32/NEXORA-TECH/pull/1', label: 'Checkout fix and test notes' },
       screenshots: [
-        { src: 'assets/nexora-storefront.webp', alt: 'NEXORA TECH demo storefront in Chromium', caption: 'Running React storefront with demo products.' },
-        { src: 'assets/nexora-cart.webp', alt: 'NEXORA TECH cart with two demo products', caption: 'Demo cart with two items, quantity controls and the order summary.' }
+        { src: 'assets/nexora-storefront.webp', alt: 'NEXORA TECH demo storefront in Chromium', caption: 'Redesigned home page of the running React storefront with a demo product.', width: 1440, height: 900 },
+        { src: 'assets/nexora-cart.webp', alt: 'NEXORA TECH cart with two demo products', caption: 'Demo cart with two items, quantity controls and the order summary.', width: 1440, height: 900 },
+        { src: 'assets/nexora-mobile.webp', alt: 'NEXORA TECH mobile storefront', caption: 'The same storefront running at a 390-pixel viewport.', width: 390, height: 900 }
       ],
       status: 'Personal frontend project · Public source'
     },
@@ -44,7 +45,7 @@ window.PORTFOLIO_DATA = {
       challenge: 'Comparisons can mislead when coverage differs or a grid estimate is mistaken for a city observation. The interface separates missing data from zero and makes source limits visible.',
       implementation: 'Compare cities on matching dates, inspect seasonal patterns in the rolling outlier lab, and download reports. The guest workspace also links to a separate forecast.',
       technical: 'The team app uses Flask, Jinja and MongoDB. Guest pages keep ERA5 historical model estimates separate from fictional samples and private uploads.',
-      evidence: 'The screenshot shows a synthetic comparison. In the live historical comparison, the Gilgit label explains why the nearby high-altitude grid estimate differs from a city-station reading.',
+      evidence: 'The screenshots show the locally verified guest overview and a separate synthetic comparison. In the hosted historical comparison, the Gilgit label explains why the nearby high-altitude grid estimate differs from a city-station reading.',
       limitations: 'Forecast guidance is not an official warning. Historical values are model estimates, not station observations. Admin tools and the source repository are private.',
       flow: ['Open the guest workspace', 'Compare cities on matching dates', 'Check coverage and export the evidence'],
       facts: ['Eight-city historical comparison', 'Missing data stays distinct from zero', 'Public forecast, reports and source CSV'],
@@ -52,7 +53,9 @@ window.PORTFOLIO_DATA = {
       demoLink: { href: 'https://earthscape-demo.onrender.com/guest/', label: 'Try Live Demo' },
       evidenceLink: { href: 'https://earthscape-demo.onrender.com/guest/compare/pakistan?city_a=Karachi&city_b=Gilgit', label: 'See the Gilgit data case' },
       screenshots: [
-        { src: 'assets/earthscape-compare.webp', alt: 'EarthScape running demo comparing Karachi and Lahore, with coverage counts and a monthly temperature chart', caption: 'Running EarthScape comparison using synthetic daily observations.', width: 960, height: 996 }
+        { src: 'assets/earthscape-guest-overview.webp', alt: 'EarthScape guest dashboard with Karachi and Lahore monthly ERA5 temperature trends and links to comparison tools', caption: 'Redesigned guest overview running locally with historical ERA5 estimates.', width: 1440, height: 900 },
+        { src: 'assets/earthscape-compare.webp', alt: 'EarthScape running demo comparing Karachi and Lahore, with coverage counts and a monthly temperature chart', caption: 'Running EarthScape comparison using synthetic daily observations.', width: 960, height: 996 },
+        { src: 'assets/earthscape-guest-mobile.webp', alt: 'EarthScape guest overview at a narrow screen size', caption: 'Responsive guest overview in a 390-pixel browser viewport.', width: 390, height: 1100 }
       ],
       status: 'Academic team project · Public guest demo'
     },
@@ -64,11 +67,15 @@ window.PORTFOLIO_DATA = {
       challenge: 'Events involve administrators, organizers, exhibitors and attendees, each needing different permissions and information in one place.',
       implementation: 'The supplied project has a React frontend and Express/MongoDB backend. Its source includes role-based dashboards, event routes and models, interactive booth floor planning, session scheduling and analytics components.',
       technical: 'A shared login leads to role-specific areas. Data is organized across API routes, controllers and Mongoose models. FloorPlanView supports a visual booth layout, while analytics components present summary charts.',
-      evidence: 'Reviewed the uploaded eventsphere-complete-v4.zip: frontend/pages and components, backend routes/models/controllers, package files and setup README. This is source-level evidence, not a confirmed public live deployment.',
-      limitations: 'Repository is private. Screenshots and an independently verified hosted demo are not available yet. This portfolio does not claim tested production uptime or usage statistics.',
+      evidence: 'The event directory was captured from a local production build with React, Express, MongoDB and fictional listings.',
+      limitations: 'The source repository is private. Screenshots are from a local demo, not a hosted service or real event operations.',
       flow: ['React role-specific UI', 'Express API and authorization', 'MongoDB models and records'],
       facts: ['Role-aware dashboards (admin / organizer / exhibitor / attendee)', 'Booth floor planning and management', 'Event sessions, analytics and attendee flows'],
-      repository: null, repositoryText: 'Private repository', status: 'Academic full-stack project · Private code', art: 'event'
+      repository: null, repositoryText: 'Private repository', status: 'Academic full-stack project · Private code',
+      screenshots: [
+        { src: 'assets/eventsphere-front.webp', alt: 'EventSphere React event directory with fictional conference and expo listings', caption: 'Event discovery running locally with synthetic conference and expo listings.', width: 1440, height: 1020 },
+        { src: 'assets/eventsphere-details.webp', alt: 'EventSphere event details page with schedule and location information', caption: 'Details for one fictional event from the running application.', width: 1440, height: 1020 }
+      ]
     },
     {
       id: 'dispatchguard', number: '04', title: 'DispatchGuard QA', descriptor: 'BROWSER, API AND DATA TESTING', category: 'QA', featured: true,
@@ -79,14 +86,15 @@ window.PORTFOLIO_DATA = {
       contribution: 'This is an AI-assisted portfolio project with synthetic warehouse data, not a client deployment or a claim of solo authorship.',
       implementation: 'The defect report records steps, expected and actual results, screenshots, and a SQL cross-check. The fix returns inventory in the same transaction as cancellation.',
       technical: 'The same suite was run before and after the fix. The failing candidate had 16 passes and 5 failures. The corrected build passed all 21 checks.',
-      evidence: 'The screenshot is from a test run. The linked GitHub Actions run contains the automated release checks.',
+      evidence: 'The screenshots show the running demo after reserving and packing an order. The linked release checks document the inventory fix.',
       limitations: 'Chromium checks covered desktop and narrow viewports. This does not represent real-device, production, or cross-browser testing.',
       flow: ['Reproduce the stock mismatch', 'Compare browser, API and SQL evidence', 'Retest the original scenario after the fix'],
       facts: ['Reproducible defect report', '21 release checks passed after the fix', 'Synthetic data and clear test limits'],
       repository: 'https://github.com/Bilalshaikh32/dispatchguard-qa', repositoryText: 'View QA project',
       evidenceLink: { href: 'https://github.com/Bilalshaikh32/dispatchguard-qa/actions/runs/49617246068', label: 'Verified release checks' },
       screenshots: [
-        { src: 'assets/dispatchguard-desktop.webp', alt: 'DispatchGuard warehouse reservation interface from a Chromium QA run', caption: 'Browser test capture from the synthetic warehouse app.' }
+        { src: 'assets/dispatchguard-desktop.webp', alt: 'DispatchGuard warehouse reservation interface from a Chromium QA run', caption: 'The updated warehouse desk with a packed synthetic order.', width: 1440, height: 900 },
+        { src: 'assets/dispatchguard-mobile.webp', alt: 'DispatchGuard warehouse desk at a narrow browser width', caption: 'Responsive warehouse desk at a 390-pixel browser viewport.', width: 390, height: 900 }
       ],
       status: 'AI-assisted QA project · Public source'
     },
@@ -99,11 +107,15 @@ window.PORTFOLIO_DATA = {
       challenge: 'Prospecting requires repeatedly researching businesses, checking websites, preparing outreach messages and organizing information for follow-up.',
       implementation: 'The uploaded code organizes search providers, site inspection, screenshot capture, AI-assisted draft creation and Excel export into separate modules managed from a Streamlit interface.',
       technical: 'The pipeline records progress in checkpoints so interrupted sessions can resume. External business-search and AI APIs require user-provided keys. The workflow prepares drafts but does not send messages.',
-      evidence: 'The reviewed source includes the Streamlit entry point, workflow modules, setup documentation and tests. The public GitHub link is an overview; it may not expose this full local implementation.',
-      limitations: 'Requires external provider credentials and Playwright setup. Screenshots of the running dashboard have not yet been provided. Do not mistake illustrative cover art for UI evidence.',
+      evidence: 'The screenshot shows the running Streamlit review queue with fictional records, audit scores, and an Excel export. The public repository summarizes the project.',
+      limitations: 'The featured run was an offline demo: no providers, real business records, or outreach. Live discovery and drafting depend on configured providers.',
       flow: ['Lead search providers', 'Audit, screenshot & AI draft', 'Excel export and checkpoint'],
       facts: ['Business search with pluggable API providers', 'Website audits and visual evidence collection', 'AI-generated outreach drafts and spreadsheet exports'],
-      repository: 'https://github.com/Bilalshaikh32/LeadFlowAI', repositoryText: 'Project repository overview', status: 'Personal automation project · Local-first', art: 'leadflow'
+      repository: 'https://github.com/Bilalshaikh32/LeadFlowAI', repositoryText: 'Project repository overview', status: 'Personal automation project · Local-first',
+      screenshots: [
+        { src: 'assets/leadflow-review-workspace.webp', alt: 'LeadFlow AI Streamlit review workspace with fictional leads and audit scores', caption: 'Running offline review workspace with fictional records and an exportable shortlist.', width: 1440, height: 1080 },
+        { src: 'assets/leadflow-review-mobile.webp', alt: 'LeadFlow AI review workspace at a narrow browser width', caption: 'The same offline Streamlit dashboard at a 390-pixel viewport.', width: 390, height: 844 }
+      ]
     },
     {
       id: 'vaccination', number: '06', title: 'Vaccination Booking', descriptor: 'APPOINTMENT MANAGEMENT',
@@ -113,12 +125,17 @@ window.PORTFOLIO_DATA = {
       contribution: 'This academic sample demonstrates PHP booking forms and a database-backed workflow. It does not represent a service used by patients.',
       challenge: 'A booking system needs a straightforward path from registration through appointment requests while keeping administrative tasks separate.',
       implementation: 'The public project structure includes registration, login, booking and admin-related pages. The work demonstrates form-oriented server-side PHP development.',
-      technical: 'The application follows a page-based PHP workflow rather than a separate JavaScript SPA/API architecture. Specific security controls, database schema and deployment status require further inspection.',
-      evidence: 'Public GitHub repository supplied by the author; portfolio details stay within the previously checked file/page structure and do not claim a successful end-to-end production test.',
-      limitations: 'No confirmed hosted demo or real app screenshots. Authentication security and full runtime behavior have not been independently audited.',
+      technical: 'The application uses PHP server-rendered pages and a MySQL-compatible database. The member dashboard reads saved appointments for the signed-in account.',
+      evidence: 'The screenshots show a real local PHP/MariaDB run with fictional requests. Chromium checks covered registration, sign-in, booking, saved records, and separation between two demo accounts.',
+      limitations: 'Academic demo with no live patient data, clinical workflow, or publicly hosted appointment service. Legacy admin pages were outside this update.',
       flow: ['Account and login pages', 'Appointment booking forms', 'Administrative pages'],
       facts: ['Registration and login pages', 'Vaccination appointment booking', 'Admin-related management pages'],
-      repository: 'https://github.com/Bilalshaikh32/Vaccination_Booking_System', repositoryText: 'View GitHub source', status: 'Academic project · Public repository', art: 'vaccination'
+      repository: 'https://github.com/Bilalshaikh32/Vaccination_Booking_System', repositoryText: 'View GitHub source', status: 'Academic project · Public repository',
+      screenshots: [
+        { src: 'assets/vaccination-dashboard.webp', alt: 'Vaccination Booking member dashboard with three fictional appointment requests', caption: 'Running PHP/MariaDB dashboard showing three fictional appointment requests.', width: 1440, height: 1124 },
+        { src: 'assets/vaccination-request-form.webp', alt: 'Vaccination Booking appointment request form', caption: 'Appointment request form running against the local demo database.', width: 1440, height: 925 },
+        { src: 'assets/vaccination-dashboard-mobile.webp', alt: 'Vaccination Booking dashboard at a narrow screen size', caption: 'Signed-in demo workspace at a 390-pixel viewport.', width: 390, height: 1353 }
+      ]
     }
   ]
 };
