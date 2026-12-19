@@ -74,7 +74,8 @@ window.PORTFOLIO_DATA = {
       repository: null, repositoryText: 'Private repository', status: 'Academic full-stack project · Private code',
       screenshots: [
         { src: 'assets/eventsphere-front.webp', alt: 'EventSphere React event directory with fictional conference and expo listings', caption: 'Event discovery running locally with synthetic conference and expo listings.', width: 1440, height: 1020 },
-        { src: 'assets/eventsphere-details.webp', alt: 'EventSphere event details page with schedule and location information', caption: 'Details for one fictional event from the running application.', width: 1440, height: 1020 }
+        { src: 'assets/eventsphere-details.webp', alt: 'EventSphere directory filtered to active expos', caption: 'The event directory narrowed to a single fictional expo using category and status filters.', width: 1440, height: 1020 },
+        { src: 'assets/eventsphere-mobile.webp', alt: 'EventSphere event discovery page at a narrow browser size', caption: 'Responsive event discovery running at a 390-pixel viewport.', width: 390, height: 844 }
       ]
     },
     {
