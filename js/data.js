@@ -140,10 +140,12 @@ window.PORTFOLIO_DATA = {
       flow: ['Account and login pages', 'Appointment booking forms', 'Administrative pages'],
       facts: ['Registration and login pages', 'Vaccination appointment booking', 'Admin-related management pages'],
       repository: 'https://github.com/Bilalshaikh32/Vaccination_Booking_System', repositoryText: 'View GitHub source', status: 'Academic project · Public repository',
-      visualDesign: {"note": "The white and dusty-plum service uses numbered prompts, a date-led request ledger, and a custom calendar mark. Motion signals the active field step or a saved request without distracting from the form.", "credits": [{"href": "https://www.pexels.com/photo/person-writing-on-white-paper-4865537/", "label": "cottonbro studio / Pexels"}]},
+      visualDesign: {"note": "The service offers a light default and an optional solid plum theme without gradients. It uses numbered prompts, a date-led request ledger, and a custom calendar mark. Motion signals the active field step or a saved request without distracting from the form.", "credits": [{"href": "https://www.pexels.com/photo/person-writing-on-white-paper-4865537/", "label": "cottonbro studio / Pexels"}]},
       screenshots: [
         {"src": "assets/vaccination-identity-1.webp", "alt": "Vaccination Booking civic-service registration form with a real desk photograph", "caption": "Registration in the running PHP demo. The credited desk photo is illustrative.", "width": 1440, "height": 1032},
         {"src": "assets/vaccination-identity-2.webp", "alt": "Vaccination Booking signed-in request history led by appointment dates", "caption": "Member workspace with three fictional saved requests.", "width": 1440, "height": 960},
+        {"src": "assets/vaccination-solid-plum-desktop.webp", "alt": "Vaccination Booking signed-in dashboard in the solid plum theme (desktop)", "caption": "Gradient-free plum theme on the running appointment dashboard with fictional requests (desktop).", "width": 1440, "height": 960},
+        {"src": "assets/vaccination-solid-plum-mobile.webp", "alt": "Vaccination Booking signed-in dashboard in the solid plum theme (mobile)", "caption": "Gradient-free plum theme on the running appointment dashboard with fictional requests (mobile).", "width": 390, "height": 1201},
         {"src": "assets/vaccination-identity-3.webp", "alt": "Vaccination Booking numbered request form at a narrow viewport", "caption": "The same request form at a 390-pixel browser viewport.", "width": 390, "height": 1671}
       ],
     }
