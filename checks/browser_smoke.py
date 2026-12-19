@@ -136,7 +136,7 @@ def run(browser, origin):
             assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
             page.keyboard.press("Escape")
             expect(watch).to_be_focused()
-            assert video.evaluate("(v)=>v.paused")
+            assert page.locator("#project-modal video").evaluate("(v)=>v.paused")
 
         def gallery():
             cards = page.locator("#project-grid > article")

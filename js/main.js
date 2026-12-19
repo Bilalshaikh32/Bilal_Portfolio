@@ -82,12 +82,14 @@
     const walkthrough = $('.case-walkthrough', modal);
     if (walkthrough) {
       const video = $('video', walkthrough);
+      const setVideoSource = () => { if (!video.hasAttribute('src')) video.src = p.walkthrough; };
       walkthrough.addEventListener('toggle', () => {
-        if (walkthrough.open && !video.hasAttribute('src')) video.src = p.walkthrough;
-        if (!walkthrough.open) video.pause();
+        if (walkthrough.open) setVideoSource();
+        else video.pause();
       });
       if (showWalkthrough) {
         walkthrough.open = true;
+        setVideoSource();
         $('summary', walkthrough).focus();
       }
     }
