@@ -27,9 +27,9 @@ This document explains what supports the public-facing portfolio text. No projec
 - **Limits:** exact live behavior, deployment, and running screenshots not verified here.
 
 ## EarthScape (featured; private source)
-- **Evidence:** [Read-only city comparison demo](https://earthscape-demo.onrender.com/demo/compare) and an actual browser capture of its chart and coverage. The demo uses synthetic observations, not live weather.
-- **Verified scope:** Compare cities by date range, see available records and gaps, and inspect monthly temperature and recorded rainfall. The team application uses Flask/Jinja and MongoDB; the public comparison does not access account data.
-- **Attribution:** Bilal led the Aptech team. Public demo and QA polish were AI-assisted. The repository remains private; this is not production climate analysis.
+- **Evidence:** [No-login guest workspace](https://earthscape-demo.onrender.com/guest/) and [Gilgit historical comparison](https://earthscape-demo.onrender.com/guest/compare/pakistan?city_a=Karachi&city_b=Gilgit). The screenshot shows the separate synthetic practice dataset.
+- **Verified scope:** Eight-city ERA5 comparisons, matched dates and coverage gaps, a rolling outlier lab, exports, and a separate forecast page. Historical estimates are not weather-station observations. The guest workspace does not access account data.
+- **Attribution:** Bilal led the Aptech team and flagged the Gilgit reading, suggesting a grid-elevation mismatch. Public demo and QA polish were AI-assisted. The repository remains private; this is not production climate analysis.
 
 ## NEXORA TECH
 - The public React project demonstrates cart and wishlist state, stock constraints, and a demo checkout.

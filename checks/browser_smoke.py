@@ -74,7 +74,7 @@ def run(browser, origin):
             assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), "Unexpected horizontal overflow"
 
         def earthscape_evidence():
-            demo_url = "https://earthscape-demo.onrender.com/demo/compare"
+            demo_url = "https://earthscape-demo.onrender.com/guest/"
             featured_card = page.locator("#project-grid > article").nth(1)
             expect(featured_card.get_by_role("heading")).to_have_text("EarthScape")
             expect(featured_card.get_by_text("FEATURED", exact=True)).to_be_visible()
@@ -93,6 +93,9 @@ def run(browser, origin):
             page.keyboard.press("Enter")
             modal = page.get_by_role("dialog")
             expect(modal.get_by_role("link", name="Try Live Demo")).to_have_attribute("href", demo_url)
+            expect(modal.get_by_role("link", name="See the Gilgit data case")).to_have_attribute(
+                "href", "https://earthscape-demo.onrender.com/guest/compare/pakistan?city_a=Karachi&city_b=Gilgit"
+            )
             expect(modal.get_by_text("Private repository — no public source link")).to_be_visible()
             expect(modal.get_by_text("I led our Aptech team", exact=False)).to_be_visible()
             modal_shot = modal.locator(".case-screens img")

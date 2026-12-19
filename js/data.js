@@ -37,23 +37,24 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'earthscape', number: '02', title: 'EarthScape', descriptor: 'CLIMATE DATA DASHBOARD',
-      summary: 'Compare Karachi and Lahore across a date range. The live demo shows monthly temperature trends, recorded rainfall and where data is missing.',
+      summary: 'Explore eight Pakistani cities without signing in. Compare historical temperature and rainfall, check forecast conditions, and export the evidence.',
       category: 'Data', featured: true, tags: ['Python', 'Flask', 'MongoDB', 'Data Visualization'],
       contributionLabel: 'My role',
-      contribution: 'I led our Aptech team, shared the project brief and invited feedback. The original application was a team project; the public demo and QA polish were AI-assisted.',
-      challenge: 'Comparisons can be misleading when two cities have different numbers of readings. The interface makes missing observations visible instead of treating them as zero.',
-      implementation: 'Pick two cities and a date range to compare temperature and recorded rainfall. A monthly chart, matching-date temperature comparison, and source CSV make the results easier to check.',
-      technical: 'The team app uses Flask, Jinja templates and MongoDB. The public comparison is read-only and uses a bundled synthetic dataset, separate from account data.',
-      evidence: 'The screenshot shows the running comparison with sample data. Use the live link to change the dates and inspect the monthly results.',
-      limitations: 'Sample data only, not live weather or a basis for real climate conclusions. The source repository remains private.',
-      flow: ['Select cities and dates', 'Compare observations and coverage', 'Review the chart, table and source CSV'],
-      facts: ['Date-range comparison', 'Missing observations are shown explicitly', 'Downloadable synthetic source data'],
+      contribution: 'I led our Aptech team and later flagged an unusually cold Gilgit reading in the demo. I suggested checking whether it came from a high-altitude model grid cell. The original app was a team project; the public demo and QA polish were AI-assisted.',
+      challenge: 'Comparisons can mislead when coverage differs or a grid estimate is mistaken for a city observation. The interface separates missing data from zero and makes source limits visible.',
+      implementation: 'Compare cities on matching dates, inspect seasonal patterns in the rolling outlier lab, and download reports. The guest workspace also links to a separate forecast.',
+      technical: 'The team app uses Flask, Jinja and MongoDB. Guest pages keep ERA5 historical model estimates separate from fictional samples and private uploads.',
+      evidence: 'The screenshot shows a synthetic comparison. In the live historical comparison, the Gilgit label explains why the nearby high-altitude grid estimate differs from a city-station reading.',
+      limitations: 'Forecast guidance is not an official warning. Historical values are model estimates, not station observations. Admin tools and the source repository are private.',
+      flow: ['Open the guest workspace', 'Compare cities on matching dates', 'Check coverage and export the evidence'],
+      facts: ['Eight-city historical comparison', 'Missing data stays distinct from zero', 'Public forecast, reports and source CSV'],
       repository: null, repositoryText: 'Private repository',
-      demoLink: { href: 'https://earthscape-demo.onrender.com/demo/compare', label: 'Try Live Demo' },
+      demoLink: { href: 'https://earthscape-demo.onrender.com/guest/', label: 'Try Live Demo' },
+      evidenceLink: { href: 'https://earthscape-demo.onrender.com/guest/compare/pakistan?city_a=Karachi&city_b=Gilgit', label: 'See the Gilgit data case' },
       screenshots: [
         { src: 'assets/earthscape-compare.webp', alt: 'EarthScape running demo comparing Karachi and Lahore, with coverage counts and a monthly temperature chart', caption: 'Running EarthScape comparison using synthetic daily observations.', width: 960, height: 996 }
       ],
-      status: 'Academic team project · Public synthetic demo'
+      status: 'Academic team project · Public guest demo'
     },
     {
       id: 'eventsphere', number: '03', title: 'EventSphere', descriptor: 'EVENT MANAGEMENT PLATFORM',
