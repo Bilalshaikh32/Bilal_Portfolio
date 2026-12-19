@@ -111,6 +111,33 @@ def run(browser, origin):
             page.keyboard.press("Escape")
             expect(trigger).to_be_focused()
 
+        def earthscape_walkthrough():
+            media_requests = []
+            page.on("request", lambda request: media_requests.append(request.url) if request.url.endswith(".mp4") else None)
+            card = page.locator('[data-project-key="earthscape"]')
+            expect(page.get_by_role("button", name="Watch 30s demo")).to_have_count(1)
+            card.get_by_role("button", name="View EarthScape details").click()
+            modal = page.get_by_role("dialog")
+            video = modal.locator("video")
+            expect(video).to_be_hidden()
+            assert video.get_attribute("src") is None
+            assert not media_requests
+            page.keyboard.press("Escape")
+            watch = card.get_by_role("button", name="Watch 30s demo")
+            watch.focus()
+            page.keyboard.press("Enter")
+            expect(modal.locator("summary")).to_be_focused()
+            expect(video).to_be_visible()
+            assert video.evaluate("(v)=>v.paused && !v.autoplay")
+            video.evaluate("(v)=>v.play()")
+            expect(video).to_have_js_property("videoWidth", 1250, timeout=6000)
+            assert video.evaluate("(v)=>v.duration") == 30
+            assert media_requests
+            assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            page.keyboard.press("Escape")
+            expect(watch).to_be_focused()
+            assert video.evaluate("(v)=>v.paused")
+
         def gallery():
             cards = page.locator("#project-grid > article")
             expect(cards).to_have_count(6)
@@ -169,7 +196,7 @@ def run(browser, origin):
             expect(menu).to_have_attribute("aria-expanded", "false")
             expect(menu).to_be_focused()
 
-        scenarios = [filters, dialog, project_evidence, earthscape_evidence, gallery, contact] + ([mobile_nav] if width == 390 else [])
+        scenarios = [filters, dialog, project_evidence, earthscape_evidence, earthscape_walkthrough, gallery, contact] + ([mobile_nav] if width == 390 else [])
         for scenario in scenarios:
             try:
                 page.reload()

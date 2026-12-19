@@ -30,14 +30,14 @@
   function renderProjects() {
     const projects = activeFilter === 'All' ? data.projects : data.projects.filter(p => p.category === activeFilter);
     $('#projects-count').textContent = String(projects.length).padStart(2,'0') + (projects.length === 1 ? ' PROJECT' : ' PROJECTS');
-    $('#project-grid').innerHTML = projects.map(project => `<article data-project-key="${escapeHTML(project.id)}" class="project-card span-six ${project.featured ? 'featured' : ''} reveal is-visible"><div class="project-card-inner"><div class="project-card-media">${coverMarkup(project)}</div><div class="project-card-body"><div class="project-overline"><span>${project.number} / ${escapeHTML(project.descriptor)}</span>${project.featured ? '<span class="featured-label">FEATURED</span>' : ''}</div><div class="project-title-row"><h3>${escapeHTML(project.title)}</h3></div><p>${escapeHTML(project.summary)}</p><div class="project-bottom"><div class="project-tags">${project.tags.slice(0,4).map(tag=>`<span>${escapeHTML(tag)}</span>`).join('')}</div><div class="project-actions"><button class="project-detail-link" type="button" data-project="${escapeHTML(project.id)}" aria-label="View ${escapeHTML(project.title)} details">Case study ${icon('arrow')}</button>${project.demoLink ? `<a class="project-demo-link" href="${escapeHTML(project.demoLink.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(project.demoLink.label)} ${icon('diagonal')}</a>` : ''}</div></div></div></div></article>`).join('');
+    $('#project-grid').innerHTML = projects.map(project => `<article data-project-key="${escapeHTML(project.id)}" class="project-card span-six ${project.featured ? 'featured' : ''} reveal is-visible"><div class="project-card-inner"><div class="project-card-media">${coverMarkup(project)}</div><div class="project-card-body"><div class="project-overline"><span>${project.number} / ${escapeHTML(project.descriptor)}</span>${project.featured ? '<span class="featured-label">FEATURED</span>' : ''}</div><div class="project-title-row"><h3>${escapeHTML(project.title)}</h3></div><p>${escapeHTML(project.summary)}</p><div class="project-bottom"><div class="project-tags">${project.tags.slice(0,4).map(tag=>`<span>${escapeHTML(tag)}</span>`).join('')}</div><div class="project-actions"><button class="project-detail-link" type="button" data-project="${escapeHTML(project.id)}" aria-label="View ${escapeHTML(project.title)} details">Case study ${icon('arrow')}</button>${project.walkthrough ? `<button class="project-detail-link" type="button" data-project="${escapeHTML(project.id)}" data-walkthrough>Watch 30s demo</button>` : ''}${project.demoLink ? `<a class="project-demo-link" href="${escapeHTML(project.demoLink.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(project.demoLink.label)} ${icon('diagonal')}</a>` : ''}</div></div></div></div></article>`).join('');
     setupTilt();
   }
 
   const modal = $('#project-modal');
   const modalPanel = $('.modal-panel', modal);
   let lastFocused = null;
-  function openProject(id) {
+  function openProject(id, showWalkthrough = false) {
     const p = data.projects.find(p=>p.id===id);
     if(!p)return;
     lastFocused = document.activeElement;
@@ -45,6 +45,11 @@
       <div class="modal-overline">CASE STUDY / ${escapeHTML(p.number)} <span>✳</span> ${escapeHTML(p.descriptor)}</div>
       <h2 id="modal-title">${escapeHTML(p.title)}</h2>
       <p class="modal-lead">${escapeHTML(p.summary)}</p>
+      ${p.walkthrough ? `<details class="case-walkthrough">
+        <summary>30-second guest walkthrough</summary>
+        <video controls playsinline preload="none" aria-label="EarthScape guest walkthrough" poster="assets/earthscape-walkthrough.webp" width="1250" height="700"></video>
+        <p>Silent video with on-screen captions. Use the monthly slider, compare Karachi and Lahore over 365 matching days, then export the results as a CSV. Temperatures are ERA5 model estimates, not station readings. <a href="${escapeHTML(p.walkthrough)}" download>Download the video</a>.</p>
+      </details>` : ''}
       ${p.contribution ? `<section class="case-contribution"><h3>${escapeHTML(p.contributionLabel || 'What I personally built')}</h3><p>${escapeHTML(p.contribution)}</p></section>` : ''}
       ${p.screenshots?.length ? `<section class="case-screens" aria-label="Running app screenshots">${p.screenshots.map(shot => `<figure${shot.width && shot.width < 480 ? ' class="case-screen-narrow"' : ''}><a class="case-screen-link" href="${escapeHTML(shot.src)}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: ${escapeHTML(shot.alt)}"><img src="${escapeHTML(shot.src)}" alt="${escapeHTML(shot.alt)}" loading="lazy" decoding="async"></a><figcaption>${escapeHTML(shot.caption)}</figcaption></figure>`).join('')}</section>` : `<div class="modal-art">${coverMarkup(p)}</div>`}
       ${p.visualDesign ? `<section class="case-design"><h3>Design &amp; interaction</h3><p>${escapeHTML(p.visualDesign.note)}</p>${p.visualDesign.credits?.length ? `<p class="case-photo-credits">Photo sources: ${p.visualDesign.credits.map(link => `<a href="${escapeHTML(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.label)}</a>`).join(' · ')}</p>` : ''}</section>` : ''}
@@ -74,8 +79,21 @@
     document.body.classList.add('modal-open');
     ['header', 'main', 'footer'].forEach(tag => document.querySelector(tag)?.setAttribute('inert', ''));
     modalPanel.focus();
+    const walkthrough = $('.case-walkthrough', modal);
+    if (walkthrough) {
+      const video = $('video', walkthrough);
+      walkthrough.addEventListener('toggle', () => {
+        if (walkthrough.open && !video.hasAttribute('src')) video.src = p.walkthrough;
+        if (!walkthrough.open) video.pause();
+      });
+      if (showWalkthrough) {
+        walkthrough.open = true;
+        $('summary', walkthrough).focus();
+      }
+    }
   }
   function closeProject() {
+    $('video', modal)?.pause();
     modal.hidden = true;
     document.body.classList.remove('modal-open');
     ['header', 'main', 'footer'].forEach(tag => document.querySelector(tag)?.removeAttribute('inert'));
@@ -94,13 +112,13 @@
       renderProjects();
     }
     const project = event.target.closest('[data-project]');
-    if(project) openProject(project.dataset.project);
+    if(project) openProject(project.dataset.project, project.hasAttribute('data-walkthrough'));
     if(event.target.closest('[data-close-modal]')) closeProject();
   });
   document.addEventListener('keydown', event => {
     if (!modal.hidden) {
       if(event.key==='Escape') { closeProject(); return; }
-      if(event.key==='Tab') { const focusables=$$('button,a[href],input,[tabindex]:not([tabindex="-1"])',modalPanel).filter(el=>!el.disabled && el.getClientRects().length);if(!focusables.length)return;const first=focusables[0],last=focusables[focusables.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();} }
+      if(event.key==='Tab') { const focusables=$$('button,a[href],input,summary,video[controls],[tabindex]:not([tabindex="-1"])',modalPanel).filter(el=>!el.disabled && el.getClientRects().length);if(!focusables.length)return;const first=focusables[0],last=focusables[focusables.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();} }
     }
   });
 
