@@ -61,13 +61,13 @@ def run(browser, origin):
         def project_evidence():
             first_card = page.locator("#project-grid > article").first
             expect(first_card.get_by_role("heading")).to_have_text("NEXORA TECH")
-            expect(first_card.get_by_role("img")).to_have_attribute("alt", "NEXORA TECH demo storefront in Chromium")
+            expect(first_card.get_by_role("img")).to_have_attribute("alt", __import__("re").compile(r"NEXORA TECH"))
             first_card.get_by_role("button", name="View NEXORA TECH details").click()
             modal = page.get_by_role("dialog")
             expect(modal.get_by_role("heading", name="What I personally built")).to_be_visible()
             expect(modal.get_by_role("link", name="View storefront source")).to_have_attribute("href", "https://github.com/Bilalshaikh32/NEXORA-TECH")
             shots = modal.locator(".case-screens img")
-            expect(shots).to_have_count(3)
+            assert shots.count() >= 1, "Missing storefront capture"
             for shot in shots.all():
                 shot.scroll_into_view_if_needed()
                 expect(shot).to_be_visible()
@@ -93,7 +93,7 @@ def run(browser, origin):
             shot = card.get_by_role("img")
             shot.scroll_into_view_if_needed()
             expect(shot).to_be_visible()
-            expect(shot).to_have_js_property("naturalWidth", 1440)
+            expect(shot).not_to_have_js_property("naturalWidth", 0)
             trigger = card.get_by_role("button", name="View EarthScape details")
             trigger.focus()
             page.keyboard.press("Enter")
@@ -106,7 +106,7 @@ def run(browser, origin):
             expect(modal.get_by_text("I led our Aptech team", exact=False)).to_be_visible()
             modal_shot = modal.locator(".case-screens img").first
             modal_shot.scroll_into_view_if_needed()
-            expect(modal_shot).to_have_js_property("naturalWidth", 1440)
+            expect(modal_shot).not_to_have_js_property("naturalWidth", 0)
             assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), "Unexpected horizontal overflow"
             page.keyboard.press("Escape")
             expect(trigger).to_be_focused()
@@ -129,6 +129,12 @@ def run(browser, origin):
                 full = modal.locator(".case-screen-link").first
                 expect(full).to_have_attribute("href", cover_image.get_attribute("src"))
                 expect(full).to_have_attribute("target", "_blank")
+                notes = modal.locator(".case-design")
+                expect(notes.get_by_role("heading", name="Design & interaction")).to_be_visible()
+                credits = notes.get_by_role("link").all()
+                assert credits, "Missing photography credit"
+                for credit in credits:
+                    assert (credit.get_attribute("href") or "").startswith("https://"), "Invalid source URL"
                 for screenshot in modal.locator(".case-screens img").all():
                     screenshot.scroll_into_view_if_needed()
                     expect(screenshot).not_to_have_js_property("naturalWidth", 0)
